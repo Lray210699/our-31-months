@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our 31 Months ❤️</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#ffe1e8,#fff0f3,#ffd6df);
+  color: #873e55;
+  text-align: center;
+  overflow-x: hidden;
+}
+.container {
+  max-width: 650px;
+  margin: auto;
+  padding: 55px 22px;
+}
+.heart {
+  font-size: 65px;
+  animation: beat 1s infinite;
+}
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+h1 { font-size: 38px; margin: 15px 0; }
+.subtitle { font-size: 18px; }
+.card {
+  background: rgba(255,255,255,.75);
+  border-radius: 25px;
+  padding: 28px 22px;
+  margin: 25px 0;
+  box-shadow: 0 10px 35px #d98ba744;
+}
+.counter {
+  font-size: 27px;
+  font-weight: bold;
+  color: #e45b83;
+  margin: 20px 0;
+}
+button {
+  border: none;
+  background: #e96c91;
+  color: white;
+  padding: 14px 25px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 10px;
+}
+button:hover { background: #d84c78; }
+#letter {
+  display: none;
+  line-height: 1.9;
+  text-align: left;
+  white-space: pre-line;
+  animation: fade .8s;
+}
+@keyframes fade {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.floating {
+  position: fixed;
+  bottom: -30px;
+  animation: fly 7s linear forwards;
+  pointer-events: none;
+}
+@keyframes fly {
+  to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+footer { margin-top: 35px; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="heart">❤️</div>
+  <p class="subtitle">A little celebration of us</p>
+  <h1>Happy 31 Months!</h1>
+  <p>31 tháng bên nhau – và vẫn chọn nhau mỗi ngày.</p>
+
+  <div class="card">
+    <h2>💕 Our Love Story</h2>
+    <p>Ngày chúng mình bắt đầu:</p>
+    <h3>23 / 05 / 2024</h3>
+    <div class="counter" id="counter">Loading...</div>
+    <p>Và còn rất nhiều ngày tháng phía trước...</p>
+  </div>
+
+  <div class="card">
+    <h2>💌 Gửi người thương</h2>
+    <p>Một chút điều anh muốn nói với em...</p>
+    <button onclick="showLetter()">Mở bức thư bí mật 💗</button>
+    <div id="letter">
+Em à,
+
+Vậy là chúng mình đã bên nhau được 31 tháng rồi.
+
+Cảm ơn em vì đã xuất hiện trong cuộc đời anh, vì những nụ cười, những lần giận dỗi, những cuộc trò chuyện và tất cả những khoảnh khắc bình thường nhưng đặc biệt khi có em.
+
+Anh không biết tương lai sẽ có bao nhiêu thử thách, nhưng anh mong rằng chúng mình vẫn sẽ nắm tay nhau, cùng trưởng thành và cùng viết tiếp câu chuyện này.
+
+31 tháng không phải là quá dài, nhưng đủ để anh biết rằng em là một người rất đặc biệt đối với anh.
+
+Anh yêu em! ❤️
+
+Happy 31 Months, my love!
+    </div>
+  </div>
+
+  <h2>Here's to forever ♾️</h2>
+  <p>Cảm ơn vì đã là một phần tuyệt đẹp trong cuộc đời nhau.</p>
+  <div class="heart">💖</div>
+
+  <footer>Made with ❤️ just for you</footer>
+</div>
+
+<script>
+// Thay ngày bên dưới bằng ngày bắt đầu yêu nhau
+const startDate = new Date("2024-05-23T00:00:00");
+
+function updateCounter() {
+  const now = new Date();
+  const diff = now - startDate;
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor(diff / 3600000) % 24;
+  const minutes = Math.floor(diff / 60000) % 60;
+  const seconds = Math.floor(diff / 1000) % 60;
+
+  document.getElementById("counter").innerHTML =
+    days + " ngày<br>" +
+    hours + " giờ " + minutes + " phút " +
+    seconds + " giây ❤️";
+}
+setInterval(updateCounter, 1000);
+updateCounter();
+
+function showLetter() {
+  document.getElementById("letter").style.display = "block";
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "floating";
+  heart.innerHTML = ["❤️","💕","💗","💖","🌸"][Math.floor(Math.random()*5)];
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (15+Math.random()*20)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),7000);
+}
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
