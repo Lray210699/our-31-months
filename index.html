@@ -354,7 +354,7 @@ async function loadPhotos() {
       );
 
       const img = document.createElement("img");
-      img.src = "images/" + photo.file;
+      img.src = photo.file;
       img.alt = photo.caption || "Our memory";
       img.loading = "lazy";
 
