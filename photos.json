@@ -1,0 +1,28 @@
+
+[
+  {
+    "file": "photo1.jpg",
+    "caption": "My favorite person",
+    "date": "A beautiful day"
+  },
+  {
+    "file": "photo2.jpg",
+    "caption": "Just the two of us",
+    "date": "Forever memories"
+  },
+  {
+    "file": "photo3.jpg",
+    "caption": "You make me smile",
+    "date": "My happy place"
+  },
+  {
+    "file": "photo4.jpg",
+    "caption": "Little moments, big love",
+    "date": "Together ♡"
+  },
+  {
+    "file": "photo5.jpg",
+    "caption": "To many more memories",
+    "date": "Forever ♡"
+  }
+]
