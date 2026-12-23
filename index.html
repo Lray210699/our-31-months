@@ -3,159 +3,442 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our 31 Months ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Little Story – L & N ❤️</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+  --pink: #e9a5b7;
+  --dark: #754d59;
+  --paper: #fffaf2;
+}
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  min-height: 100vh;
-  font-family: 'Segoe UI', sans-serif;
-  background: linear-gradient(135deg,#ffe1e8,#fff0f3,#ffd6df);
-  color: #873e55;
-  text-align: center;
+  background: #f8e8e8;
+  color: var(--dark);
+  font-family: 'Playfair Display', serif;
   overflow-x: hidden;
 }
-.container {
-  max-width: 650px;
+button { font-family: inherit; cursor: pointer; }
+.hero {
+  min-height: 90vh;
+  padding: 80px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background:
+    linear-gradient(#fff1e9aa,#fff1e9aa),
+    repeating-linear-gradient(45deg,#f7dfe1,#f7dfe1 10px,#f9e9e6 10px,#f9e9e6 20px);
+}
+.hero .small { font-family: 'Caveat'; font-size: 25px; }
+h1 {
+  font-size: clamp(42px,9vw,75px);
+  font-weight: 500;
+  font-style: italic;
+  margin: 15px 0;
+}
+.hero h2 { font-size: 27px; }
+.heart { color: #df7897; font-size: 35px; }
+.script { font-family: 'Caveat',cursive; }
+.section {
+  max-width: 950px;
+  padding: 65px 20px;
   margin: auto;
-  padding: 55px 22px;
+  text-align: center;
 }
-.heart {
-  font-size: 65px;
-  animation: beat 1s infinite;
-}
-@keyframes beat {
-  50% { transform: scale(1.2); }
-}
-h1 { font-size: 38px; margin: 15px 0; }
-.subtitle { font-size: 18px; }
-.card {
-  background: rgba(255,255,255,.75);
-  border-radius: 25px;
-  padding: 28px 22px;
-  margin: 25px 0;
-  box-shadow: 0 10px 35px #d98ba744;
+.section h2 { font-size: 34px; }
+.subtitle { font-family: 'Caveat'; font-size: 24px; }
+.paper {
+  background: var(--paper);
+  padding: 30px;
+  border-radius: 5px;
+  box-shadow: 0 7px 25px #9e667322;
+  transform: rotate(-1deg);
+  max-width: 650px;
+  margin: 35px auto;
 }
 .counter {
-  font-size: 27px;
-  font-weight: bold;
-  color: #e45b83;
+  font-family: 'Caveat';
+  font-size: clamp(30px,6vw,45px);
+  color: #d76f8b;
   margin: 20px 0;
 }
-button {
-  border: none;
-  background: #e96c91;
-  color: white;
-  padding: 14px 25px;
-  border-radius: 30px;
-  font-size: 16px;
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 25px 18px;
+  margin-top: 40px;
+}
+.polaroid {
+  background: white;
+  padding: 10px 10px 18px;
+  box-shadow: 0 6px 18px #79515b30;
+  transform: rotate(var(--rotation));
+  transition: .3s;
   cursor: pointer;
-  margin: 10px;
 }
-button:hover { background: #d84c78; }
-#letter {
-  display: none;
-  line-height: 1.9;
+.polaroid:hover {
+  transform: rotate(0deg) translateY(-8px) scale(1.03);
+}
+.polaroid img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+.caption {
+  font-family: 'Caveat';
+  font-size: 22px;
+  margin: 12px 2px 0;
+}
+.date {
+  font-size: 12px;
+  color: #ad8791;
+  margin-top: 5px;
+}
+.tape {
+  width: 65px;
+  height: 20px;
+  background: #edc5ca99;
+  position: relative;
+  top: 12px;
+  z-index: 2;
+  margin: auto;
+  transform: rotate(-7deg);
+}
+.letter {
+  max-width: 600px;
+  margin: auto;
+  padding: 35px;
+  background: #fff9ee;
+  box-shadow: 0 5px 20px #79515b20;
+  line-height: 2;
   text-align: left;
-  white-space: pre-line;
-  animation: fade .8s;
+  font-family: 'Caveat';
+  font-size: 23px;
 }
-@keyframes fade {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+.btn {
+  background: #d9819b;
+  border: none;
+  border-radius: 30px;
+  color: white;
+  padding: 13px 25px;
+  font-size: 16px;
+}
+.btn:hover { background: #c76985; }
+#letterContent { display: none; }
+footer {
+  text-align: center;
+  padding: 45px 15px;
+  font-family: 'Caveat';
+  font-size: 24px;
+}
+.music {
+  position: fixed;
+  right: 18px;
+  bottom: 20px;
+  z-index: 20;
+  border: none;
+  background: #d9819b;
+  color: white;
+  border-radius: 30px;
+  padding: 13px 18px;
+  box-shadow: 0 4px 15px #0002;
+}
+#viewer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #24151deF;
+  z-index: 30;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+#viewer img {
+  max-width: 95%;
+  max-height: 85vh;
+  object-fit: contain;
+  border: 12px solid white;
+}
+#viewer button {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  background: none;
+  color: white;
+  border: none;
+  font-size: 35px;
 }
 .floating {
   position: fixed;
   bottom: -30px;
-  animation: fly 7s linear forwards;
   pointer-events: none;
+  animation: floatUp 8s linear forwards;
+  z-index: 1;
 }
-@keyframes fly {
+@keyframes floatUp {
   to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
 }
-footer { margin-top: 35px; font-size: 14px; }
+@media(max-width:650px) {
+  .gallery { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 12px; }
+  .polaroid img { height: 175px; }
+  .section { padding: 45px 15px; }
+  .paper { padding: 22px 15px; }
+}
+@media(max-width:380px) {
+  .gallery { grid-template-columns: 1fr; }
+  .polaroid img { height: 260px; }
+}
 </style>
 </head>
 <body>
 
-<div class="container">
-  <div class="heart">❤️</div>
-  <p class="subtitle">A little celebration of us</p>
-  <h1>Happy 31 Months!</h1>
-  <p>31 tháng bên nhau – và vẫn chọn nhau mỗi ngày.</p>
+<header class="hero">
+  <div class="heart">♡</div>
+  <p class="small">A little book of us</p>
+  <h1>Our Little Story</h1>
+  <h2>L <span style="color:#df7897">&</span> N</h2>
+  <p class="script" style="font-size:25px">
+    31 Months of Love
+  </p>
+  <p class="small">Every moment with you is my favorite memory ♡</p>
+  <div class="heart">♥</div>
+</header>
 
-  <div class="card">
-    <h2>💕 Our Love Story</h2>
-    <p>Ngày chúng mình bắt đầu:</p>
-    <h3>23 / 05 / 2024</h3>
+<section class="section">
+  <div class="paper">
+    <p class="script" style="font-size:27px">Since the day we met...</p>
+    <h2>Our Journey Together</h2>
     <div class="counter" id="counter">Loading...</div>
-    <p>Và còn rất nhiều ngày tháng phía trước...</p>
+    <p class="script" style="font-size:24px">
+      31 months, countless memories, one love.
+    </p>
   </div>
+</section>
 
-  <div class="card">
-    <h2>💌 Gửi Nhi heo của anh</h2>
-    <p>Một chút điều anh muốn nói với em...</p>
-    <button onclick="showLetter()">Mở bức thư bí mật 💗</button>
-    <div id="letter">
-
-Vậy là mình đã bên nhau được 31 tháng rồi đó,
-
-Cảm ơn em vì đã xuất hiện trong cuộc đời anh, từ cái ngày 23/5 năm đó
-Cảm ơn vì đã chọn ở lại với anh, cảm ơn đã cho anh sửa chữa nhiều sai lầm
-Tuy rằng có nhiều lúc anh lì, làm em buồn, vẫn còn trẻ con, duy chỉ có 1 điều duy nhất anh luôn đảm bảo với em, anh thương em là thiệt, và chưa từng thay đổi, mọi cố gắng đều là vì em, là cho chuyện chúng ta sau này đó
-Cảm ơn em đã ở bên cạnh anh lúc anh chưa có gì cho đến thời điểm hiện tại
-Xin lỗi cho những lần anh làm em buồn, làm em khóc, nhưng anh luôn cố gắng để tốt hơn mỗi ngày.
-So, đây là món quà tặng bí mật dành cho em đó.
-
-Love you so much! ❤️
-
-Happy 31 Months, my love!
-    </div>
+<section class="section">
+  <h2>📸 Our Little Memories</h2>
+  <p class="subtitle">Little moments, big feelings ♡</p>
+  <div class="gallery" id="gallery">
+    <p>Loading our memories...</p>
   </div>
+</section>
 
-  <h2>Here's to forever ♾️</h2>
-  <p>Cảm ơn vì đã là một phần tuyệt đẹp trong cuộc đời nhau.</p>
-  <div class="heart">💖</div>
+<section class="section">
+  <h2>💌 A Letter For You</h2>
+  <p class="subtitle">Something from my heart...</p>
+  <button class="btn" onclick="openLetter()">
+    Open my letter ♡
+  </button>
+  <div id="letterContent" style="margin-top:30px">
+    <div class="letter">
+     
+<div class="letter">
+  <p>My dearest love,</p>
 
-  <footer>Made with ❤️ just for you</footer>
+  <p>
+    Vậy là mình đã bên nhau được 31 tháng rồi đó,
+  </p>
+
+  <p>
+    Cảm ơn em vì đã xuất hiện trong cuộc đời anh,
+    từ cái ngày 23/5 năm đó.
+  </p>
+
+  <p>
+    Cảm ơn vì đã chọn ở lại với anh, cảm ơn đã cho
+    anh sửa chữa nhiều sai lầm.
+  </p>
+
+  <p>
+    Tuy rằng có nhiều lúc anh lì, làm em buồn,
+    vẫn còn trẻ con, duy chỉ có 1 điều duy nhất
+    anh luôn đảm bảo với em, anh thương em là thiệt,
+    và chưa từng thay đổi, mọi cố gắng đều là vì em,
+    là cho chuyện chúng ta sau này đó.
+  </p>
+
+  <p>
+    Cảm ơn em đã ở bên cạnh anh lúc anh chưa có gì
+    cho đến thời điểm hiện tại.
+  </p>
+
+  <p>
+    Xin lỗi cho những lần anh làm em buồn, làm em khóc,
+    nhưng anh luôn cố gắng để tốt hơn mỗi ngày.
+  </p>
+
+  <p>So, đây là món quà tặng bí mật dành cho em đó.</p>
+
+  <p style="text-align:center; font-size:29px; color:#d76f8b;">
+    Love you so much! ❤️
+  </p>
+
+  <p style="text-align:center; font-size:25px;">
+    Happy 31 Months, my love!
+  </p>
+
+  <p style="text-align:right; margin-top:35px;">
+    Forever yours,<br>
+    L ❤️
+  </p>
+</div>
+  </div>
+</section>
+
+<footer>
+  Made with endless love ♡<br>
+  L & N · 31 Months
+</footer>
+
+<button class="music" id="musicBtn" onclick="toggleMusic()">
+  ♫ Play music
+</button>
+
+<audio id="bgMusic" loop preload="auto">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div id="viewer" onclick="closeViewer()">
+  <button aria-label="Close" onclick="closeViewer()">×</button>
+  <img id="viewerImg" src="" alt="Our memory">
 </div>
 
 <script>
-// Thay ngày bên dưới bằng ngày bắt đầu yêu nhau
-const startDate = new Date("2024-05-23T00:00:00");
+// EDIT: Enter your real relationship start date.
+const START_DATE = "2024-05-23T00:00:00";
 
 function updateCounter() {
+  const start = new Date(START_DATE);
   const now = new Date();
-  const diff = now - startDate;
+  const diff = Math.max(0, now - start);
+
   const days = Math.floor(diff / 86400000);
   const hours = Math.floor(diff / 3600000) % 24;
   const minutes = Math.floor(diff / 60000) % 60;
   const seconds = Math.floor(diff / 1000) % 60;
 
   document.getElementById("counter").innerHTML =
-    days + " ngày<br>" +
-    hours + " giờ " + minutes + " phút " +
-    seconds + " giây ❤️";
+    `${days} days<br>${hours} hours ${minutes} minutes ${seconds} seconds`;
 }
-setInterval(updateCounter, 1000);
 updateCounter();
+setInterval(updateCounter, 1000);
 
-function showLetter() {
-  document.getElementById("letter").style.display = "block";
+// Load photo list from photos.json
+async function loadPhotos() {
+  const gallery = document.getElementById("gallery");
+
+  try {
+    const response = await fetch("photos.json");
+    if (!response.ok) throw new Error("Cannot load photos.json");
+
+    const photos = await response.json();
+    gallery.innerHTML = "";
+
+    photos.forEach((photo, index) => {
+      const card = document.createElement("div");
+      card.className = "photo-item";
+
+      const tape = document.createElement("div");
+      tape.className = "tape";
+
+      const polaroid = document.createElement("div");
+      polaroid.className = "polaroid";
+      polaroid.style.setProperty(
+        "--rotation", `${(index % 2 === 0 ? -1 : 1) * (2 + index % 3)}deg`
+      );
+
+      const img = document.createElement("img");
+      img.src = "images/" + photo.file;
+      img.alt = photo.caption || "Our memory";
+      img.loading = "lazy";
+
+      img.onerror = () => {
+        card.style.display = "none";
+      };
+
+      img.onclick = () => openViewer(img.src);
+
+      const caption = document.createElement("div");
+      caption.className = "caption";
+      caption.textContent = photo.caption || "A little memory ♡";
+
+      const date = document.createElement("div");
+      date.className = "date";
+      date.textContent = photo.date || "";
+
+      polaroid.append(img, caption, date);
+      card.append(tape, polaroid);
+      gallery.appendChild(card);
+    });
+
+    if (!photos.length) gallery.textContent = "Add your favorite memories ♡";
+
+  } catch (error) {
+    gallery.innerHTML = "Please check your photos.json file.";
+  }
+}
+loadPhotos();
+
+// Photo viewer
+function openViewer(src) {
+  document.getElementById("viewerImg").src = src;
+  document.getElementById("viewer").style.display = "flex";
+}
+function closeViewer() {
+  document.getElementById("viewer").style.display = "none";
 }
 
-function createHeart() {
+// Love letter
+function openLetter() {
+  document.getElementById("letterContent").style.display = "block";
+}
+
+// Music: try autoplay, fallback to user interaction
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+function updateMusicButton() {
+  musicBtn.textContent = music.paused ? "♫ Play music" : "♫ Pause music";
+}
+async function toggleMusic() {
+  if (music.paused) {
+    try {
+      await music.play();
+    } catch (e) {
+      musicBtn.textContent = "Music unavailable";
+    }
+  } else {
+    music.pause();
+  }
+  updateMusicButton();
+}
+music.addEventListener("play", updateMusicButton);
+music.addEventListener("pause", updateMusicButton);
+
+window.addEventListener("load", async () => {
+  try {
+    await music.play();
+  } catch (e) {
+    musicBtn.textContent = "♫ Tap to play";
+  }
+});
+
+// Floating hearts
+setInterval(() => {
   const heart = document.createElement("div");
   heart.className = "floating";
-  heart.innerHTML = ["❤️","💕","💗","💖","🌸"][Math.floor(Math.random()*5)];
+  heart.textContent = ["♡","♥","💕","🌸"][Math.floor(Math.random()*4)];
   heart.style.left = Math.random()*100 + "vw";
-  heart.style.fontSize = (15+Math.random()*20)+"px";
+  heart.style.fontSize = (16+Math.random()*18)+"px";
   document.body.appendChild(heart);
-  setTimeout(()=>heart.remove(),7000);
-}
-setInterval(createHeart, 500);
+  setTimeout(() => heart.remove(), 8000);
+}, 1100);
 </script>
-
 </body>
 </html>
